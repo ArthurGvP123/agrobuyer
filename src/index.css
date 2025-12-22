@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* --- UNIVERSAL RESET (PENTING UNTUK MENCEGAH SCROLL SAMPING) --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #2E7D32;       
+  --primary-hover: #1B5E20; 
+  --secondary: #E8F5E9;     
+  --bg-body: #F8FAF9;       
+  --text-main: #1F2937;     
+  --text-muted: #64748B;    
+  --border-color: #E2E8F0;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  overflow-x: hidden; /* Mencegah scroll horizontal body */
+  width: 100%;
+}
+
+/* Utilities */
+.container { 
+  width: 100%; 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 0 1rem; /* Padding container dikecilkan untuk mobile */
+}
+.w-full { width: 100%; }
+
+/* Buttons Global */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.8rem 1.2rem; border-radius: 10px; font-weight: 600;
+  transition: all 0.2s ease; cursor: pointer; border: none; gap: 0.5rem; font-size: 0.9rem;
+}
+.btn-primary { background-color: var(--primary); color: white; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2); }
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+.btn-primary:disabled { background-color: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-google { background: white; border: 1px solid var(--border-color); color: var(--text-main); width: 100%; justify-content: center; }
+.btn-google:hover { background-color: #F9FAFB; }
+
+/* Animations */
+.fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; transform: translateY(20px); }
+.delay-100 { animation-delay: 0.1s; } .delay-200 { animation-delay: 0.2s; } .delay-300 { animation-delay: 0.3s; }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
