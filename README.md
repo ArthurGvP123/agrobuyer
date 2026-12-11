@@ -73,3 +73,138 @@ src/
 ├── pages/          # Application pages (Home, Products, Dashboard, Chat, etc.)
 └── utils/          # Cloudinary media upload helper
 ```
+
+## Documentation
+Full project documentation is available in the `documentation/` directory:
+* [BRD (Business Requirements Document)](./documentation/BRD.md)
+* [PRD (Product Requirements Document)](./documentation/PRD.md)
+* [BPMN (Business Process Model)](./documentation/BPMN.md)
+* [FSD (Functional Specification Document)](./documentation/FSD.md)
+* [ERD & Data Dictionary](./documentation/ERD.md)
+* [API Specification](./documentation/API_Spec.md)
+* [RTM (Requirements Traceability Matrix)](./documentation/RTM.md)
+* [User Guide](./documentation/User_Guide.md)
+
+## Screenshots
+
+### Landing & Authentication
+**Landing Page**
+
+![Landing](./documentation/screenshots/Landing.webp)
+
+---
+
+**Login**
+
+![Login](./documentation/screenshots/Login.webp)
+
+---
+
+**Register Buyer**
+
+![Register Buyer](<./documentation/screenshots/Register Buyer.webp>)
+
+---
+
+**Register Seller (Cooperative)**
+
+![Register Seller](<./documentation/screenshots/Register Seller.webp>)
+
+---
+
+### Buyer Experience
+**Buyer Home**
+
+![Buyer Home](<./documentation/screenshots/Buyer Home.webp>)
+
+---
+
+**Buyer Navigation Menu**
+
+![Buyer Navigation menu](<./documentation/screenshots/Buyer Navigation menu.webp>)
+
+---
+
+**Buyer Profile**
+
+![Buyer Profile](<./documentation/screenshots/Buyer Profile.webp>)
+
+---
+
+**Product Market**
+
+![Product Market](<./documentation/screenshots/Product Market.webp>)
+
+---
+
+**Order Cart**
+
+![Order Cart](<./documentation/screenshots/Order Cart.webp>)
+
+---
+
+**Checkout Succeed**
+
+![Checkout Succeed](<./documentation/screenshots/Checkout Succeed.webp>)
+
+---
+
+**Order in Progress**
+
+![Order in Progress](<./documentation/screenshots/Order in Progress.webp>)
+
+---
+
+**Finished Order**
+
+![Finished Order](<./documentation/screenshots/Finished Order.webp>)
+
+---
+
+### Cooperative (Seller) Experience
+**Seller Home**
+
+![Seller Home](<./documentation/screenshots/Seller Home.webp>)
+
+---
+
+**Seller Navigation Menu**
+
+![Seller Navigation menu](<./documentation/screenshots/Seller Navigation menu.webp>)
+
+---
+
+**Seller Profile**
+
+![Seller Profile](<./documentation/screenshots/Seller Profile.webp>)
+
+---
+
+**Seller Dashboard**
+
+![Seller Dashboard](<./documentation/screenshots/Seller Dashboard.webp>)
+
+---
+
+**Add Product**
+
+![Add Product](<./documentation/screenshots/Add Product.webp>)
+
+---
+
+**Edit Product Information**
+
+![Edit Product Information](<./documentation/screenshots/Edit Product Information.webp>)
+
+---
+
+**Order Dashboard**
+
+![Order Dashboard](<./documentation/screenshots/Order Dashboard.webp>)
+
+---
+
+### Real-Time Chat
+**Chatroom**
+
+![Chatroom](./documentation/screenshots/Chatroom.webp)

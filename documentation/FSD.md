@@ -79,3 +79,7 @@ flowchart TD
   * `products`: publicly readable, writable/deletable only when `sellerId == request.auth.uid` and user role is `koperasi`.
   * `orders`: readable only by the associated `buyerId` or `sellerId`; status updates restricted to `sellerId`.
   * `chats` and `messages`: accessible only to UIDs listed in the `participants` array.
+
+## 5. Current Implementation Limitations (Known Limitations)
+* **Stock Synchronization at Checkout (`Products.jsx`):** The checkout flow currently creates new order documents in the `orders` collection without automatically or atomically decrementing the `stock` field in the `products` collection. Stock adjustments are currently managed manually by cooperative administrators via `/edit-product/:id`.
+* **SPA Routing Rewrite Configuration (`firebase.json`):** The current `firebase.json` configuration only defines `public: "dist"` without a `rewrites` rule pointing to `/index.html`, meaning direct URL access or browser refreshes on sub-routes (such as `/products` or `/dashboard`) in production depend on default hosting fallback behavior.
