@@ -87,51 +87,13 @@ Full project documentation is available in the `documentation/` directory:
 
 ## Screenshots
 
-### Landing & Authentication
 **Landing Page**
 
 ![Landing](./documentation/screenshots/Landing.webp)
 
 ---
 
-**Login**
-
-![Login](./documentation/screenshots/Login.webp)
-
----
-
-**Register Buyer**
-
-![Register Buyer](<./documentation/screenshots/Register Buyer.webp>)
-
----
-
-**Register Seller (Cooperative)**
-
-![Register Seller](<./documentation/screenshots/Register Seller.webp>)
-
----
-
-### Buyer Experience
-**Buyer Home**
-
-![Buyer Home](<./documentation/screenshots/Buyer Home.webp>)
-
----
-
-**Buyer Navigation Menu**
-
-![Buyer Navigation menu](<./documentation/screenshots/Buyer Navigation menu.webp>)
-
----
-
-**Buyer Profile**
-
-![Buyer Profile](<./documentation/screenshots/Buyer Profile.webp>)
-
----
-
-**Product Market**
+**Product Market (Commodity Catalog)**
 
 ![Product Market](<./documentation/screenshots/Product Market.webp>)
 
@@ -143,68 +105,18 @@ Full project documentation is available in the `documentation/` directory:
 
 ---
 
-**Checkout Succeed**
+**Real-Time Chatroom**
 
-![Checkout Succeed](<./documentation/screenshots/Checkout Succeed.webp>)
-
----
-
-**Order in Progress**
-
-![Order in Progress](<./documentation/screenshots/Order in Progress.webp>)
+![Chatroom](./documentation/screenshots/Chatroom.webp)
 
 ---
 
-**Finished Order**
-
-![Finished Order](<./documentation/screenshots/Finished Order.webp>)
-
----
-
-### Cooperative (Seller) Experience
-**Seller Home**
-
-![Seller Home](<./documentation/screenshots/Seller Home.webp>)
-
----
-
-**Seller Navigation Menu**
-
-![Seller Navigation menu](<./documentation/screenshots/Seller Navigation menu.webp>)
-
----
-
-**Seller Profile**
-
-![Seller Profile](<./documentation/screenshots/Seller Profile.webp>)
-
----
-
-**Seller Dashboard**
+**Seller Dashboard (Cooperative Inventory)**
 
 ![Seller Dashboard](<./documentation/screenshots/Seller Dashboard.webp>)
 
 ---
 
-**Add Product**
-
-![Add Product](<./documentation/screenshots/Add Product.webp>)
-
----
-
-**Edit Product Information**
-
-![Edit Product Information](<./documentation/screenshots/Edit Product Information.webp>)
-
----
-
-**Order Dashboard**
+**Order Dashboard (Incoming Orders)**
 
 ![Order Dashboard](<./documentation/screenshots/Order Dashboard.webp>)
-
----
-
-### Real-Time Chat
-**Chatroom**
-
-![Chatroom](./documentation/screenshots/Chatroom.webp)
