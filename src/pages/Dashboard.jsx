@@ -32,7 +32,6 @@ export default function Dashboard() {
             if (docSnap.exists()) {
                 const data = docSnap.data();
                 if (data.role !== 'koperasi') {
-                    alert("Halaman ini khusus untuk Koperasi!");
                     navigate('/');
                     return;
                 }
@@ -40,11 +39,7 @@ export default function Dashboard() {
                 await fetchMyProducts(currentUser.uid);
                 await fetchMyOrders(currentUser.uid);
             }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-        } finally {
-            setLoading(false);
-        }
+        } catch (error) { console.error(error); } finally { setLoading(false); }
       }
     });
     return () => unsubscribe();
@@ -57,36 +52,20 @@ export default function Dashboard() {
   };
 
   const fetchMyOrders = async (uid) => {
-    try {
-        const q = query(collection(db, "orders"), where("sellerId", "==", uid));
-        const querySnapshot = await getDocs(q);
-        const ordersList = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        ordersList.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-        setOrders(ordersList);
-    } catch (error) {
-        console.error("Error fetching orders:", error);
-    }
+    const q = query(collection(db, "orders"), where("sellerId", "==", uid));
+    const querySnapshot = await getDocs(q);
+    const ordersList = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    setOrders(ordersList.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
   };
 
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-        const orderRef = doc(db, "orders", orderId);
-        await updateDoc(orderRef, { status: newStatus });
-        setOrders(prevOrders => 
-            prevOrders.map(order => 
-                order.id === orderId ? { ...order, status: newStatus } : order
-            )
-        );
-    } catch (error) {
-        console.error("Gagal update status:", error);
-    }
+        await updateDoc(doc(db, "orders", orderId), { status: newStatus });
+        setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
+    } catch (error) { console.error(error); }
   };
 
-  const initiateDelete = (id, e) => {
-    e.stopPropagation();
-    setDeleteTargetId(id);
-    setShowDeleteModal(true);
-  };
+  const initiateDelete = (id, e) => { e.stopPropagation(); setDeleteTargetId(id); setShowDeleteModal(true); };
 
   const confirmDelete = async () => {
     if (!deleteTargetId) return;
@@ -94,17 +73,20 @@ export default function Dashboard() {
     try {
         await deleteDoc(doc(db, "products", deleteTargetId));
         setProducts(products.filter(p => p.id !== deleteTargetId));
-        setShowDeleteModal(false);
-        setShowSuccessModal(true);
-    } catch (error) {
-        console.error("Gagal menghapus:", error);
-    } finally {
-        setIsDeleting(false);
-        setDeleteTargetId(null);
-    }
+        setShowDeleteModal(false); setShowSuccessModal(true);
+    } catch (error) { console.error(error); } finally { setIsDeleting(false); setDeleteTargetId(null); }
   };
 
-  // Styles
+  const handleChatBuyer = (order) => {
+    // FIX: Kirim ID dan Nama Pembeli ke halaman Chat
+    navigate('/chat', { 
+        state: { 
+            targetUserId: order.buyerId, 
+            targetName: order.buyerName || "Pembeli" 
+        } 
+    });
+  };
+
   const dashboardStyles = `
     .dashboard-container { padding: 2rem 0 4rem 0; min-height: 100vh; background: var(--bg-body); }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
@@ -136,12 +118,9 @@ export default function Dashboard() {
     .btn-chat-sm { background: none; border: 1px solid var(--primary); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
     .status-actions { display: flex; align-items: center; gap: 10px; }
     .btn-accept { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 0.9rem; }
-    .btn-accept:hover { background: var(--primary-hover); }
     .btn-reject { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .btn-reject:hover { background: #FFCDD2; }
     .status-select-wrapper { position: relative; }
     .status-select { appearance: none; padding: 8px 32px 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; border: 1px solid #ddd; background: white; color: #333; }
-    .status-select:focus { outline: none; border-color: var(--primary); }
     .final-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; }
     .badge-success { background: #E8F5E9; color: #2E7D32; }
     .badge-cancel { background: #FFEBEE; color: #C62828; }
@@ -154,7 +133,6 @@ export default function Dashboard() {
     .order-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
     .total-label { font-size: 0.9rem; color: #666; }
     .total-val { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
-    
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center; }
     .modal-box { background: white; padding: 2rem; border-radius: 20px; text-align: center; max-width: 400px; width: 90%; }
     .modal-icon-danger { width: 60px; height: 60px; background: #FEE2E2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #E53935; }
@@ -178,11 +156,10 @@ export default function Dashboard() {
       <style>{dashboardStyles}</style>
       <Navbar />
       
-      {/* MODAL COMPONENTS */}
       <AnimatePresence>
         {showDeleteModal && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="modal-overlay">
-                <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="modal-box">
+                <div className="modal-box">
                     <div className="modal-icon-danger"><AlertTriangle size={28} /></div>
                     <h3>Hapus Produk?</h3>
                     <p style={{color:'#666'}}>Tindakan ini tidak dapat dibatalkan.</p>
@@ -190,23 +167,22 @@ export default function Dashboard() {
                         <button onClick={() => setShowDeleteModal(false)} className="btn-modal btn-cancel">Batal</button>
                         <button onClick={confirmDelete} className="btn-modal btn-confirm" disabled={isDeleting}>Hapus</button>
                     </div>
-                </motion.div>
+                </div>
             </motion.div>
         )}
         {showSuccessModal && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="modal-overlay">
-                <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="modal-box">
+                <div className="modal-box">
                     <div className="modal-icon-success"><CheckCircle size={28} /></div>
                     <h3>Berhasil!</h3>
                     <button onClick={() => setShowSuccessModal(false)} className="btn-modal btn-ok" style={{marginTop:'1rem'}}>Tutup</button>
-                </motion.div>
+                </div>
             </motion.div>
         )}
       </AnimatePresence>
 
       <div className="dashboard-container">
         <div className="container">
-          
           <div className="dash-header">
             <div>
                 <h1 className="dash-title">Dashboard Koperasi</h1>
@@ -253,7 +229,7 @@ export default function Dashboard() {
                     </div>
                 ) : (
                     orders.map((order) => (
-                        <motion.div key={order.id} initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} className="order-card">
+                        <motion.div key={order.id} className="order-card">
                             <div className="order-header">
                                 <div className="buyer-info">
                                     <div className="buyer-avatar"><User size={24}/></div>
@@ -262,18 +238,12 @@ export default function Dashboard() {
                                         <div className="order-date"><Clock size={12}/> {new Date(order.createdAt).toLocaleDateString('id-ID')}</div>
                                         <div style={{fontSize:'0.8rem', color:'#666', marginTop:'2px', display:'flex', alignItems:'center', gap:'4px'}}><Phone size={12}/> {order.buyerPhone}</div>
                                         
-                                        {/* TOMBOL CHAT PEMBELI */}
-                                        <button 
-                                            onClick={() => navigate('/chat', { 
-                                                state: { targetUserId: order.buyerId, targetName: order.buyerName || "Pembeli" } 
-                                            })}
-                                            className="btn-chat-sm"
-                                        >
+                                        {/* BUTTON CHAT PEMBELI */}
+                                        <button onClick={() => handleChatBuyer(order)} className="btn-chat-sm">
                                             <MessageCircle size={14}/> Hubungi Pembeli
                                         </button>
                                     </div>
                                 </div>
-                                
                                 <div className="status-actions">
                                     {order.status === 'Menunggu Konfirmasi' && (
                                         <>
@@ -296,7 +266,6 @@ export default function Dashboard() {
                                     )}
                                 </div>
                             </div>
-
                             <div className="order-items">
                                 {order.items.map((item, idx) => (
                                     <div key={idx} className="order-item-row">
@@ -311,7 +280,6 @@ export default function Dashboard() {
                                     </div>
                                 ))}
                             </div>
-
                             <div className="order-footer">
                                 <span className="total-label">Total Pendapatan</span>
                                 <span className="total-val">Rp {parseInt(order.totalAmount).toLocaleString('id-ID')}</span>

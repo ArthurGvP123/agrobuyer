@@ -66,6 +66,15 @@ export default function OrderHistory() {
     }
   };
 
+  const handleChatSeller = (order) => {
+    navigate('/chat', { 
+        state: { 
+            targetUserId: order.sellerId, 
+            targetName: order.sellerName || "Koperasi" 
+        } 
+    });
+  };
+
   const pageStyles = `
     .history-page { padding: 2rem 0 4rem 0; min-height: 100vh; background: var(--bg-body); }
     .page-title { font-size: 1.8rem; fontWeight: 800; margin-bottom: 2rem; color: #111; }
@@ -124,13 +133,7 @@ export default function OrderHistory() {
                                                 Dipesan pada {new Date(order.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                             </div>
                                             
-                                            {/* TOMBOL CHAT KOPERASI */}
-                                            <button 
-                                                onClick={() => navigate('/chat', { 
-                                                    state: { targetUserId: order.sellerId, targetName: order.sellerName || "Koperasi" } 
-                                                })}
-                                                className="btn-chat-link"
-                                            >
+                                            <button onClick={() => handleChatSeller(order)} className="btn-chat-link">
                                                 <MessageCircle size={14}/> Chat Koperasi
                                             </button>
                                         </div>

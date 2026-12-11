@@ -77,7 +77,6 @@ export default function Products() {
         navigate('/login');
         return;
     }
-    // Kirim data seller ke halaman chat
     navigate('/chat', { 
         state: { 
             targetUserId: product.sellerId, 

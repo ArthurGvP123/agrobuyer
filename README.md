@@ -1,16 +1,75 @@
-# React + Vite
+# AgroBuyer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based agricultural commodity marketplace connecting farmers and agricultural cooperatives directly with households, restaurants, and market traders.
 
-Currently, two official plugins are available:
+* **Live Application:** `https://agrobuyer-c9527.web.app`
+* **Repository:** `https://github.com/ArthurGvP123/agrobuyer`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## About
+AgroBuyer digitalizes the harvest supply chain by providing a transparent commodity catalog, Indonesian administrative region verification for cooperatives, a multi-seller shopping cart, order status tracking, and direct negotiation via real-time P2P chat.
 
-## React Compiler
+## Key Features
+* **Multi-Role Auth & Google Hybrid:** Role separation for `pembeli` (buyer) and `koperasi` (cooperative) supporting Email/Password and Google Sign-In.
+* **Cascading Regional Selector:** Maps cooperative physical addresses from Province down to Village using the Indonesia Region API (EMSIFA).
+* **Commodity Catalog & Media Upload:** Allows cooperatives to publish harvest listings with automated photo uploads to Cloudinary.
+* **Shopping Cart & Multi-Seller Checkout:** Persistent cart in `localStorage` with automatic order splitting per cooperative at checkout.
+* **Cooperative Dashboard:** Inventory management and incoming order status updates.
+* **Real-Time P2P Chat:** Direct two-way messaging between buyers and cooperatives built on Cloud Firestore sub-collections.
+* **Order History:** Real-time tracking of active and completed orders for buyers.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
+* **Frontend:** React 19, Vite 7, React Router DOM v7
+* **Styling & Animation:** Tailwind CSS v4, Framer Motion, Lucide React
+* **Backend as a Service:** Firebase v12 (Authentication, Cloud Firestore, Firebase Hosting)
+* **External Services:** Cloudinary REST API, Indonesia Region API (EMSIFA)
 
-## Expanding the ESLint configuration
+## Prerequisites and Environment Configuration
+Ensure Node.js (v18 or higher recommended) is installed, then create a `.env` file in the project root with the following placeholders:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_API_KEY="your-firebase-api-key"
+VITE_AUTH_DOMAIN="your-project.firebaseapp.com"
+VITE_PROJECT_ID="your-project-id"
+VITE_STORAGE_BUCKET="your-project.appspot.com"
+VITE_MESSAGING_SENDER_ID="your-sender-id"
+VITE_APP_ID="your-app-id"
+VITE_CLOUDINARY_CLOUD_NAME="your-cloudinary-cloud-name"
+VITE_CLOUDINARY_UPLOAD_PRESET="your-unsigned-upload-preset"
+```
+
+## Installation and Local Development
+```bash
+# Clone the repository
+git clone https://github.com/ArthurGvP123/agrobuyer.git
+
+# Navigate to the project directory
+cd agrobuyer
+
+# Install dependencies
+npm install
+
+# Start the local development server
+npm run dev
+```
+
+## Available Scripts
+```bash
+# Build for production (outputs to dist/)
+npm run build
+
+# Preview the production build locally
+npm run preview
+
+# Run ESLint code checks
+npm run lint
+```
+
+## Directory Structure
+```text
+src/
+├── components/     # Shared components (Navbar, ImageUpload)
+├── context/        # Global state (CartContext)
+├── firebase/       # Firebase Auth and Firestore initialization
+├── pages/          # Application pages (Home, Products, Dashboard, Chat, etc.)
+└── utils/          # Cloudinary media upload helper
+```
