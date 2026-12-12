@@ -75,15 +75,15 @@ src/
 ```
 
 ## Documentation
-Full project documentation is available in the `documentation/` directory:
-* [BRD (Business Requirements Document)](./documentation/BRD.md)
-* [PRD (Product Requirements Document)](./documentation/PRD.md)
-* [BPMN (Business Process Model)](./documentation/BPMN.md)
-* [FSD (Functional Specification Document)](./documentation/FSD.md)
-* [ERD & Data Dictionary](./documentation/ERD.md)
-* [API Specification](./documentation/API_Spec.md)
-* [RTM (Requirements Traceability Matrix)](./documentation/RTM.md)
-* [User Guide](./documentation/User_Guide.md)
+Explore the complete project documentation in the `documentation/` directory for business context, system architecture, data design, and user instructions:
+* [BRD (Business Requirements Document)](./documentation/BRD.md): Review business objectives, project scope, stakeholder RACI matrix, and business constraints.
+* [PRD (Product Requirements Document)](./documentation/PRD.md): Understand user personas, user stories, prioritized functional requirements, and non-functional standards.
+* [BPMN (Business Process Model)](./documentation/BPMN.md): Inspect *As-Is* vs *To-Be* workflows and diagrams for six critical system sub-processes.
+* [FSD (Functional Specification Document)](./documentation/FSD.md): Explore the SPA architecture, RBAC route map, module specifications, error handling, and known limitations.
+* [ERD & Data Dictionary](./documentation/ERD.md): Reference the Cloud Firestore schema, collection relationships, `localStorage` cart model, and composite index requirements.
+* [API Specification](./documentation/API_Spec.md): Check integration contracts for Cloudinary, EMSIFA Region API, Firebase Auth, Cloud Firestore, and non-200 error handling.
+* [RTM (Requirements Traceability Matrix)](./documentation/RTM.md): Trace end-to-end alignment across business objectives, requirements, BPMN flows, code modules, and acceptance criteria.
+* [User Guide](./documentation/User_Guide.md): Follow step-by-step tutorials and how-to guides for both Buyers and Agricultural Cooperatives.
 
 ## Screenshots
 
